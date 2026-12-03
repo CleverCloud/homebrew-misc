@@ -1,26 +1,26 @@
 class Mdr < Formula
   desc "A lightweight Markdown viewer with Mermaid diagram support"
   homepage "https://github.com/CleverCloud/mdr"
-  version "0.6.1"
+  version "0.7.0"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/CleverCloud/mdr/releases/download/v0.6.1/mdr-aarch64-apple-darwin.tar.gz"
-      sha256 "84fa11f46cec8e13d43abe2b8deb6a1fcc7640a6d5b921f7781ef35ac6c06e49"
+      url "https://github.com/CleverCloud/mdr/releases/download/v0.7.0/mdr-aarch64-apple-darwin.tar.gz"
+      sha256 "fa222e2629163d97cf3e95f063f457aab7273029d30a9e88421f9eacb8e41fb2"
     else
-      url "https://github.com/CleverCloud/mdr/releases/download/v0.6.1/mdr-x86_64-apple-darwin.tar.gz"
-      sha256 "9a91255cbbf3d66045420996407618c316a07e28228e4a204bc2e40f61f4a4a4"
+      url "https://github.com/CleverCloud/mdr/releases/download/v0.7.0/mdr-x86_64-apple-darwin.tar.gz"
+      sha256 "3b2cf8491489a44ca0d46599b346fda2e90da2158b6217483091e93ed188b940"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/CleverCloud/mdr/releases/download/v0.6.1/mdr-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "a1924b682f510ed99e9c1fba7fea5486e417f270e34757ceeb595ec534099159"
+      url "https://github.com/CleverCloud/mdr/releases/download/v0.7.0/mdr-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "c5cd2b29ab596c7d84aaf0fda079c499d908d9cac85fa6f904ff2ca121479626"
     else
-      url "https://github.com/CleverCloud/mdr/releases/download/v0.6.1/mdr-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "6a81eab5f8ee27de704dd9c8be5eea81770d19fdf393685f16f4dd30f37265a1"
+      url "https://github.com/CleverCloud/mdr/releases/download/v0.7.0/mdr-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "29e8fe20f13be807490799da21a8193e8c561b44039beffa50933e1b95fe390e"
     end
   end
 
