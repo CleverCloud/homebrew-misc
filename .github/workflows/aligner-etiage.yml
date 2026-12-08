@@ -30,6 +30,6 @@ jobs:
             echo "formula already current"
             exit 0
           fi
-          version=$(sed -n 's/^  version "\([0-9.]*\)"/\1/p' Formula/etiage.rb)
+          version=$(sed -n 's|.*/download/v\([0-9.]*\)/.*|\1|p' Formula/etiage.rb)
           git commit -m "Update etiage to ${version}"
           git push

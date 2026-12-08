@@ -1,7 +1,6 @@
 class Etiage < Formula
   desc "Watch disk space on a macOS workstation and never delete"
   homepage "https://github.com/CleverCloud/etiage"
-  version "0.1.0"
   license "Apache-2.0"
 
   on_macos do
@@ -26,6 +25,6 @@ class Etiage < Formula
   end
 
   test do
-    system "#{bin}/etiage", "--version"
+    system bin/"etiage", "--version"
   end
 end

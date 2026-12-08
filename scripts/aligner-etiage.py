@@ -39,7 +39,6 @@ def formule(version: str, sha: str) -> str:
     return f"""class Etiage < Formula
   desc "Watch disk space on a macOS workstation and never delete"
   homepage "https://github.com/{DEPOT}"
-  version "{version}"
   license "Apache-2.0"
 
   on_macos do
@@ -64,7 +63,7 @@ def formule(version: str, sha: str) -> str:
   end
 
   test do
-    system "#{{bin}}/etiage", "--version"
+    system bin/"etiage", "--version"
   end
 end
 """
