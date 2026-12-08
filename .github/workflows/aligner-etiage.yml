@@ -1,0 +1,35 @@
+# CleverCloud/etiage publishes the Apple Silicon binary. This tap only
+# copies its URL and sha256 into Formula/etiage.rb, next to mdr.
+name: aligner-etiage
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 6 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: aligner-etiage
+  cancel-in-progress: false
+
+jobs:
+  formule:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Align Formula/etiage.rb
+        run: python3 scripts/aligner-etiage.py
+      - name: Publish the formula when it changed
+        run: |
+          git config user.name "Clever Cloud CI"
+          git config user.email "opensource@clever-cloud.com"
+          git add Formula/etiage.rb
+          if git diff --cached --quiet; then
+            echo "formula already current"
+            exit 0
+          fi
+          version=$(sed -n 's/^  version "\([0-9.]*\)"/\1/p' Formula/etiage.rb)
+          git commit -m "Update etiage to ${version}"
+          git push
