@@ -19,9 +19,8 @@ class Etiage < Formula
   def caveats
     <<~EOS
       etiage measures and warns. It never deletes, and it does not start by itself.
-      Run `etiage installer` once. It writes the LaunchAgent and registers the
-      local MCP server with every harness whose CLI is present. Paste the Claude
-      Code hook it prints. The installer does not edit harness configuration.
+      Run `etiage installer` once to write the LaunchAgent and print the two
+      blocks to paste by hand. The installer does not edit harness configuration.
     EOS
   end
 
