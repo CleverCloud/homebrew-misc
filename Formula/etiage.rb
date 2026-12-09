@@ -5,8 +5,8 @@ class Etiage < Formula
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/CleverCloud/etiage/releases/download/v0.1.0/etiage-aarch64-apple-darwin.tar.gz"
-      sha256 "81bd79b2edee79982e8901e8b91f08f90c52b09307da3961048ce2054ba969f5"
+      url "https://github.com/CleverCloud/etiage/releases/download/v0.1.1/etiage-aarch64-apple-darwin.tar.gz"
+      sha256 "3c63ea87b490cca6b510d11a43c122084a093589c93c727930bde447191687c2"
     else
       odie "etiage publishes an Apple Silicon build only"
     end
@@ -19,8 +19,9 @@ class Etiage < Formula
   def caveats
     <<~EOS
       etiage measures and warns. It never deletes, and it does not start by itself.
-      Run `etiage installer` once to write the LaunchAgent and print the two
-      blocks to paste by hand. The installer does not edit harness configuration.
+      Run `etiage installer` once. It writes the LaunchAgent and registers the
+      local MCP server with every harness whose CLI is present. Paste the Claude
+      Code hook it prints. The installer does not edit harness configuration.
     EOS
   end
 
